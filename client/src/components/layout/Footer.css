@@ -1,0 +1,44 @@
+.footer {
+  position: relative; overflow: hidden;
+  border-top: 1px solid var(--glass-border);
+  padding: 80px 6% 32px; background: #030303;
+}
+.footer-top {
+  display: flex; gap: 80px; margin-bottom: 60px;
+  flex-wrap: wrap;
+}
+.footer-brand { flex: 0 0 260px; }
+.footer-logo {
+  display: block;
+  font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800;
+  background: linear-gradient(135deg, var(--cyan), var(--blue));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; margin-bottom: 14px;
+}
+.footer-tagline { font-size: 0.9rem; color: rgba(255,255,255,0.35); line-height: 1.6; }
+.footer-links { display: flex; gap: 60px; flex: 1; flex-wrap: wrap; }
+.footer-col h4 {
+  font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: rgba(255,255,255,0.3); margin-bottom: 20px; font-weight: 600;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.footer-col a {
+  font-size: 0.88rem; color: rgba(255,255,255,0.5);
+  text-decoration: none; transition: color 0.3s;
+}
+.footer-col a:hover { color: var(--blue); }
+.footer-bottom {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 28px; border-top: 1px solid rgba(255,255,255,0.06);
+  font-size: 0.8rem; color: rgba(255,255,255,0.25);
+  flex-wrap: wrap; gap: 12px;
+}
+.footer-bg-text {
+  position: absolute; bottom: -20px; left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Syne', sans-serif; font-size: clamp(60px,12vw,140px);
+  font-weight: 800; letter-spacing: 0.1em; white-space: nowrap;
+  background: linear-gradient(135deg, rgba(79,140,255,0.05), rgba(123,97,255,0.05));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; pointer-events: none; user-select: none;
+}

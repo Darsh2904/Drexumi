@@ -1,0 +1,68 @@
+.services-section { padding: 100px 6%; }
+.services-header { margin-bottom: 60px; }
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.bento-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 32px;
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; gap: 16px;
+  transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+  cursor: default;
+}
+.bento-card.wide { grid-column: span 2; }
+.bento-card::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at 80% 20%, rgba(79,140,255,0.08), transparent 60%);
+  opacity: 0; transition: opacity 0.4s;
+}
+.bento-card:hover {
+  border-color: rgba(79,140,255,0.25);
+  background: rgba(255,255,255,0.06);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3), 0 0 0 1px rgba(79,140,255,0.15);
+}
+.bento-card:hover::before { opacity: 1; }
+.service-icon {
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(79,140,255,0.12), rgba(123,97,255,0.12));
+  border: 1px solid rgba(79,140,255,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; flex-shrink: 0;
+}
+.service-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.05rem; font-weight: 700;
+  color: var(--white); margin-bottom: 6px;
+}
+.service-desc {
+  font-size: 0.85rem; color: rgba(255,255,255,0.45);
+  line-height: 1.65;
+}
+.service-arrow {
+  position: absolute; top: 24px; right: 24px;
+  width: 32px; height: 32px;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.85rem; color: rgba(255,255,255,0.3);
+  transition: all 0.3s;
+}
+.bento-card:hover .service-arrow {
+  border-color: var(--cyan); color: var(--cyan);
+  transform: translate(2px, -2px);
+}
+@media (max-width: 900px) {
+  .bento-grid { grid-template-columns: repeat(2,1fr); }
+  .bento-card.wide { grid-column: span 2; }
+}
+@media (max-width: 600px) {
+  .bento-grid { grid-template-columns: 1fr; }
+  .bento-card.wide { grid-column: span 1; }
+}

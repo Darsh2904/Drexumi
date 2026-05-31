@@ -1,0 +1,73 @@
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 1000;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 6%;
+  transition: all 0.4s ease;
+}
+.navbar.scrolled {
+  background: rgba(5,5,5,0.85);
+  backdrop-filter: blur(24px);
+  padding: 14px 6%;
+  border-bottom: 1px solid var(--glass-border);
+}
+.nav-logo-text {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.4rem; font-weight: 800;
+  background: linear-gradient(135deg, var(--cyan), var(--blue));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 0.05em;
+}
+.nav-links { list-style: none; display: flex; gap: 32px; }
+.nav-links a {
+  font-size: 0.88rem; font-weight: 500;
+  color: rgba(255,255,255,0.55);
+  text-decoration: none; letter-spacing: 0.04em;
+  transition: color 0.3s; position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+  height: 1px; background: var(--cyan);
+  transform: scaleX(0); transition: transform 0.3s;
+}
+.nav-links a:hover { color: var(--white); }
+.nav-links a:hover::after { transform: scaleX(1); }
+.nav-cta {
+  padding: 10px 24px; border-radius: 8px; border: none;
+  background: transparent; color: var(--white);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.85rem; font-weight: 600;
+  cursor: pointer; letter-spacing: 0.05em;
+  position: relative; z-index: 0; transition: color 0.3s, transform 0.2s;
+}
+.nav-cta::before {
+  content: ''; position: absolute; inset: 0;
+  border-radius: 8px; padding: 1.5px;
+  background: linear-gradient(135deg, var(--cyan), var(--blue), var(--purple));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  transition: opacity 0.3s; opacity: 0.75;
+}
+.nav-cta::after {
+  content: ''; position: absolute; inset: 0;
+  border-radius: 8px; padding: 1.5px;
+  background: linear-gradient(135deg, var(--cyan), var(--blue), var(--purple));
+  background-size: 200% 200%;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: border-spin 3s linear infinite;
+  opacity: 0; transition: opacity 0.3s;
+}
+@keyframes border-spin {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.nav-cta:hover::before { opacity: 0; }
+.nav-cta:hover::after  { opacity: 1; }
+.nav-cta:hover { transform: translateY(-2px); color: var(--cyan); }
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+}
