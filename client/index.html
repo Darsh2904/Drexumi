@@ -702,6 +702,37 @@
     margin-bottom: 4px;
   }
   .project-sub { font-size: 0.85rem; color: rgba(255,255,255,0.4); }
+  .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .project-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: 1px solid rgba(79,140,255,0.18);
+    background: rgba(255,255,255,0.04);
+    color: var(--white);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    transition: all 0.25s ease;
+  }
+  .project-link:hover {
+    border-color: rgba(0,229,255,0.5);
+    color: var(--cyan);
+    transform: translateY(-1px);
+  }
+  .project-link.disabled {
+    opacity: 0.45;
+    cursor: default;
+    pointer-events: none;
+  }
 
   /* Glowing accent overlay */
   .project-glow {
@@ -1688,19 +1719,19 @@
   </div>
   <div class="stats-grid">
     <div class="stat-card reveal">
-      <div class="stat-number" data-target="120">0</div>
+      <div class="stat-number" data-target="7">0</div>
       <div class="stat-label">Projects Delivered</div>
     </div>
     <div class="stat-card reveal reveal-delay-1">
-      <div class="stat-number" data-target="98">0</div>
+      <div class="stat-number" data-target="96">0</div>
       <div class="stat-label">Client Satisfaction %</div>
     </div>
     <div class="stat-card reveal reveal-delay-2">
-      <div class="stat-number" data-target="40">0</div>
+      <div class="stat-number" data-target="3">0</div>
       <div class="stat-label">Team Members</div>
     </div>
     <div class="stat-card reveal reveal-delay-3">
-      <div class="stat-number" data-target="5">0</div>
+      <div class="stat-number" data-target="1">0</div>
       <div class="stat-label">Years of Innovation</div>
     </div>
   </div>
@@ -1879,7 +1910,7 @@
 <section id="projects">
   <div class="section-label reveal">Selected Work</div>
   <h2 class="section-title reveal">Projects That <span style="background:linear-gradient(135deg,var(--cyan),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Push Limits</span></h2>
-  <p class="section-desc reveal">A curated selection of digital products we've shipped for forward-thinking clients.</p>
+  <p class="section-desc reveal">Your real projects, with live links and GitHub where available.</p>
 
   <div class="projects-grid">
     <div class="project-card large reveal">
@@ -1900,9 +1931,13 @@
         </div>
       </div>
       <div class="project-info">
-        <div class="project-tag">AI Platform · SaaS</div>
-        <div class="project-title">NeuralDesk AI</div>
-        <div class="project-sub">Enterprise AI workspace with GPT integration</div>
+        <div class="project-tag">Travel Tech</div>
+        <div class="project-title">Dreamland Travel</div>
+        <div class="project-sub">Full-featured travel booking platform with destination discovery, itinerary planning, and booking management.</div>
+        <div class="project-links">
+          <a class="project-link" href="https://dreamland-travel.netlify.app/" target="_blank" rel="noreferrer">Live Demo</a>
+          <a class="project-link" href="https://github.com/Darsh2904/Dreamland_Travel" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
       </div>
     </div>
     <div class="project-card reveal">
@@ -1921,9 +1956,13 @@
         </div>
       </div>
       <div class="project-info">
-        <div class="project-tag">Web App · E-commerce</div>
-        <div class="project-title">Orion Commerce</div>
-        <div class="project-sub">Next-gen shopping experience</div>
+        <div class="project-tag">Safety AI</div>
+        <div class="project-title">No Nap Drive</div>
+        <div class="project-sub">Real-time driver alertness detection using AI and computer vision. Prevents drowsy driving with smart mobile alerts and eye-tracking algorithms.</div>
+        <div class="project-links">
+          <span class="project-link disabled">Not Deployed</span>
+          <span class="project-link disabled">No GitHub</span>
+        </div>
       </div>
     </div>
     <div class="project-card reveal reveal-delay-1">
@@ -1942,9 +1981,63 @@
         </div>
       </div>
       <div class="project-info">
-        <div class="project-tag">Mobile App · FinTech</div>
-        <div class="project-title">Vaultex Finance</div>
-        <div class="project-sub">Smart crypto portfolio manager</div>
+        <div class="project-tag">AI Platform</div>
+        <div class="project-title">CrackIt.AI</div>
+        <div class="project-sub">AI-powered interview prep with personalized question banks, mock sessions, and real-time performance feedback via language models.</div>
+        <div class="project-links">
+          <a class="project-link" href="https://crackitai-app.vercel.app/" target="_blank" rel="noreferrer">Live Demo</a>
+          <span class="project-link disabled">No GitHub</span>
+        </div>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-bg project-bg-2"></div>
+      <div class="project-glow glow-blue"></div>
+      <div class="project-mockup" style="width:70%;left:15%;top:15%">
+        <div class="mockup-bar">
+          <div class="mockup-dot mockup-dot-r"></div>
+          <div class="mockup-dot mockup-dot-y"></div>
+          <div class="mockup-dot mockup-dot-g"></div>
+        </div>
+        <div class="mockup-body">
+          <div class="mockup-line"></div>
+          <div class="mockup-line short"></div>
+          <div class="mockup-line med"></div>
+        </div>
+      </div>
+      <div class="project-info">
+        <div class="project-tag">E-Commerce</div>
+        <div class="project-title">E-Auction Platform</div>
+        <div class="project-sub">Real-time online auction with live bidding via WebSocket, timer-based listings, secure payments, and comprehensive admin controls.</div>
+        <div class="project-links">
+          <a class="project-link" href="https://bid-vault29.vercel.app/" target="_blank" rel="noreferrer">Live Demo</a>
+          <a class="project-link" href="https://github.com/Darsh2904/BidVault" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+      </div>
+    </div>
+    <div class="project-card large reveal reveal-delay-1">
+      <div class="project-bg project-bg-1"></div>
+      <div class="project-glow glow-purple"></div>
+      <div class="project-mockup" style="width:62%;left:12%;top:12%">
+        <div class="mockup-bar">
+          <div class="mockup-dot mockup-dot-r"></div>
+          <div class="mockup-dot mockup-dot-y"></div>
+          <div class="mockup-dot mockup-dot-g"></div>
+        </div>
+        <div class="mockup-body">
+          <div class="mockup-line"></div>
+          <div class="mockup-line med"></div>
+          <div class="mockup-line short"></div>
+        </div>
+      </div>
+      <div class="project-info">
+        <div class="project-tag">Personal Brand</div>
+        <div class="project-title">Portfolio</div>
+        <div class="project-sub">A personal portfolio website showcasing projects, experience, and creative work with a modern, interactive presentation.</div>
+        <div class="project-links">
+          <a class="project-link" href="https://www.darshpatel.in" target="_blank" rel="noreferrer">Live Demo</a>
+          <a class="project-link" href="https://github.com/Darsh2904/Portfolio" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
       </div>
     </div>
   </div>

@@ -16,6 +16,17 @@
   height: 180px; position: relative; overflow: hidden;
   background: radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--color) 15%, transparent), transparent 70%);
 }
+.project-code {
+  position: absolute;
+  inset: auto 20px 22px;
+  z-index: 1;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.72);
+  max-width: 88%;
+  text-wrap: balance;
+}
 .project-blob {
   position: absolute; width: 200px; height: 200px;
   border-radius: 50%; top: -60px; left: 50%;
@@ -43,14 +54,35 @@
   font-weight: 800; color: var(--white); margin-bottom: 10px;
 }
 .project-desc { font-size: 0.86rem; color: rgba(255,255,255,0.45); line-height: 1.7; margin-bottom: 24px; }
-.project-footer { display: flex; justify-content: space-between; align-items: center; }
+.project-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.project-chip {
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.03);
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.66);
+}
+.project-footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .project-year { font-size: 0.78rem; color: rgba(255,255,255,0.25); letter-spacing: 0.1em; }
+.project-actions { display: flex; gap: 14px; flex-wrap: wrap; justify-content: flex-end; }
 .project-link {
   background: none; border: none; cursor: pointer;
   font-family: 'Space Grotesk', sans-serif;
   font-size: 0.82rem; font-weight: 600;
   color: rgba(255,255,255,0.4);
   transition: color 0.3s;
+  text-decoration: none;
 }
 .project-link:hover { color: var(--cyan); }
+.project-link-disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+.project-link-disabled:hover { color: rgba(255,255,255,0.4); }
 @media (max-width: 900px) { .projects-grid { grid-template-columns: 1fr; } }

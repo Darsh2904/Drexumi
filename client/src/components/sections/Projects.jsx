@@ -18,6 +18,7 @@ export default function Projects() {
           <div key={p.title} className={`project-card reveal reveal-delay-${i}`}>
             <div className="project-visual" style={{ '--color': p.color }}>
               <div className="project-blob" />
+              <div className="project-code">{p.code}</div>
               <div className="project-lines">
                 {[...Array(5)].map((_, j) => <div key={j} className="project-line" />)}
               </div>
@@ -26,9 +27,23 @@ export default function Projects() {
               <div className="project-tag">{p.tag}</div>
               <h3 className="project-title">{p.title}</h3>
               <p className="project-desc">{p.desc}</p>
+              <div className="project-stack">
+                {p.stack.map(item => <span key={item} className="project-chip">{item}</span>)}
+              </div>
               <div className="project-footer">
                 <span className="project-year">{p.year}</span>
-                <button className="project-link">View Case Study →</button>
+                <div className="project-actions">
+                  {p.demoUrl ? (
+                    <a className="project-link" href={p.demoUrl} target="_blank" rel="noreferrer">Live Demo →</a>
+                  ) : (
+                    <span className="project-link project-link-disabled">Not Deployed</span>
+                  )}
+                  {p.githubUrl ? (
+                    <a className="project-link" href={p.githubUrl} target="_blank" rel="noreferrer">GitHub →</a>
+                  ) : (
+                    <span className="project-link project-link-disabled">No GitHub</span>
+                  )}
+                </div>
               </div>
             </div>
           </div>
